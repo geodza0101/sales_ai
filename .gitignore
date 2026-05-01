@@ -1,0 +1,36 @@
+.DS_Store
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and local runtime state
+*.log
+*_log.txt
+*_pid.txt
+*.pid
+.playwright-mcp/
+.claude/
+media/publish_morning.sh
+media/publish_morning_log.txt
+media/publish_morning_pid.txt
+
+# Build/output folders
+dist/
+build/
+out/
+tmp/
+temp/

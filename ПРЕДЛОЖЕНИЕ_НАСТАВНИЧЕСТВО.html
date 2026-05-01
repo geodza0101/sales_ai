@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Инфраструктура | Индивидуальное Наставничество</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: rgba(20, 20, 22, 0.6);
+            --primary-accent: #00f3ff;
+            --secondary-accent: #bc13fe;
+            --text-main: #f0f0f0;
+            --text-muted: #8892b0;
+            --border-glow: rgba(0, 243, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(188, 19, 254, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-accent);
+            text-shadow: 0 0 20px var(--border-glow);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .metrics-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .metric {
+            background: var(--surface-color);
+            border: 1px solid var(--glass-border);
+            padding: 20px 40px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .metric:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 243, 255, 0.1);
+            border-color: rgba(0, 243, 255, 0.3);
+        }
+
+        .metric h3 {
+            font-size: 2rem;
+            color: var(--primary-accent);
+            margin-bottom: 5px;
+        }
+
+        .metric p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* RoadMap Section */
+        .roadmap {
+            padding: 100px 5vw;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(0, 243, 255, 0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 .icon {
+            color: var(--primary-accent);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card ul {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            color: #d1d5db;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .card ul li::before {
+            content: "▹";
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0, 243, 255, 0.05), transparent);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #000;
+            background: var(--primary-accent);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+            background: #fff;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .metrics-container { flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AI VibeCoding</div>
+        <div style="color: var(--text-muted); font-size: 0.9rem;">Private Track</div>
+    </nav>
+
+    <header class="hero">
+        <h1>Индивидуальное Наставничество:<br><span>Создание AI-Компании</span></h1>
+        <p>Интенсивное построение AI-инфраструктуры, сборка команды «звездочек» и системные продажи ИИ-решений с высокой добавленной стоимостью.</p>
+        
+        <div class="metrics-container">
+            <div class="metric">
+                <h3>1–5 млн ₽</h3>
+                <p>Финансовая цель (1-3 мес)</p>
+            </div>
+            <div class="metric">
+                <h3>1-2 Месяца</h3>
+                <p>Стартовый интенсив</p>
+            </div>
+            <div class="metric">
+                <h3>V.I.P.</h3>
+                <p>Полное погружение с мая</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="roadmap">
+        <h2 class="section-title">Дорожная карта <span style="color: var(--secondary-accent);">Трансформации</span></h2>
+        
+        <div class="grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-number">01</div>
+                <h2><span class="icon">⚡</span> Распаковка и Аудит</h2>
+                <p>Аудит текущего арсенала, чтобы подготовиться к переговорам уже завтра.</p>
+                <ul>
+                    <li>Анализ текущих навыков нейросетей, маркетинга и инструментов</li>
+                    <li>Оцифровка процесса продаж и переговоров</li>
+                    <li>Выявление «слепых зон», которые мешают выйти на чеки</li>
+                </ul>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-number">02</div>
+                <h2><span class="icon">💵</span> Быстрые Деньги</h2>
+                <p>Сборка «коробочных» продуктов для быстрого CashFlow с коротким циклом сделки.</p>
+                <ul>
+                    <li>AI-контроль качества</li>
+                    <li>AI-селлеры и агенты-продавцы</li>
+                    <li>Голосовые боты и корпоративные базы знаний</li>
+                </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-number">03</div>
+                <h2><span class="icon">⚙️</span> Кастом и Enterprise</h2>
+                <p>Формирование чеков с высокой добавленной стоимостью.</p>
+                <ul>
+                    <li>Разработка сложных пользовательских AI-продуктов</li>
+                    <li>Развертывание армий агентов на серверах</li>
+                    <li>Перевод длительных B2B переговоров в масштабируемый IT-продукт</li>
+                </ul>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-number">04</div>
+                <h2><span class="icon">📦</span> Упаковка Артефактов</h2>
+                <p>Материализация статуса сильного AI-инженера и селлера.</p>
+                <ul>
+                    <li>Позиционирование Сергея как Premium AI-Специалиста</li>
+                    <li>Разработка продающих лендингов под продукты</li>
+                    <li>Автоматизация коммерческих предложений (КП) и презентаций</li>
+                </ul>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <div class="card-number">05</div>
+                <h2><span class="icon">👥</span> Система и Команда</h2>
+                <p>Выход из рутины: строим системную бизнес-машину без раздувания ФОТ.</p>
+                <ul>
+                    <li>Внедрение регламентов разработки продуктов</li>
+                    <li>Дешевый найм Product-менеджеров и разработчиков</li>
+                    <li>«Фабрика звёздочек»: обучаем лояльные кадры через внутреннюю инфраструктуру</li>
+                </ul>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card">
+                <div class="card-number">06</div>
+                <h2><span class="icon">🧠</span> Наставники и Бренд</h2>
+                <p>Взрослый рост через наставников из BigTech и системный маркетинг.</p>
+                <ul>
+                    <li>Поиск Senior Product-менеджеров (Яндекс, Авито, ЦИАН)</li>
+                    <li>Георгий на старте выступает в роли Product Manager, чтобы задать вектор</li>
+                    <li>Performance-маркетинг и стратегический бренд</li>
+                </ul>
+            </div>
+            
+            <!-- Card 7 -->
+            <div class="card" style="grid-column: 1 / -1; display: flex; align-items: center; gap: 40px;">
+                <div class="card-number" style="top: auto; right: 40px;">07</div>
+                <div style="flex: 1;">
+                    <h2 style="font-size: 2rem;"><span class="icon">🔥</span> Форсаж в Мае</h2>
+                    <p style="font-size: 1.2rem; margin-top: 10px;">В середине мая Георгий завершает 16-й поток своей школы и **полностью освобождает график**. В этот момент начинается глубинное погружение.</p>
+                    <ul style="margin-top: 20px;">
+                        <li>Прослушка ваших звонков с клиентами</li>
+                        <li>Прямая корректировка переговоров и участие в составлении ТЗ</li>
+                        <li>Докрутка архитектуры системы лично Георгием</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px; font-weight: 800;">Готовы собрать Систему?</h2>
+        <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Эта дорожная карта гибкая: в процессе мы будем смещать акценты туда, где нащупаем самый сильный рычаг финансового роста.
+        </p>
+        <a href="#" class="cta-btn">Начать погружение</a>
+    </section>
+
+    <script>
+        // Анимация появления карточек при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Добавим небольшую задержку для эффекта "волны"
+                    const index = Array.from(document.querySelectorAll('.card')).indexOf(entry.target);
+                    entry.target.style.transitionDelay = `${index * 0.1}s`;
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
